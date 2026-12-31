@@ -52,6 +52,12 @@ import requests
 from scipy import stats
 from statsmodels_support import require_statsmodels
 
+try:  # LOCAL PATCH: keyless fallbacks for FMP plan-restricted endpoints
+    from _free_fallbacks import yahoo_company_screener
+except ModuleNotFoundError:  # loaded by file path (e.g. repo-level tests)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from _free_fallbacks import yahoo_company_screener
+
 # =============================================================================
 # FMP API Functions
 # =============================================================================
@@ -102,6 +108,11 @@ def fetch_sector_stocks(sector, api_key, min_market_cap=2_000_000_000):
         if payload:
             data = payload
             break
+
+    if not data:  # LOCAL PATCH: FMP plan lacks company-screener (402)
+        data = yahoo_company_screener(params)
+        if data:
+            print(f"  FMP screener unavailable; using Yahoo ({len(data)} stocks)")
 
     if not data:
         print(f"ERROR: No stocks found in {sector} sector with market cap > ${min_market_cap:,}")

@@ -28,6 +28,12 @@ import time
 from datetime import datetime, timedelta
 from typing import Optional
 
+try:  # LOCAL PATCH: keyless fallbacks for FMP plan-restricted endpoints
+    from _free_fallbacks import yahoo_company_screener
+except ModuleNotFoundError:  # loaded by file path (e.g. repo-level tests)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from _free_fallbacks import yahoo_company_screener
+
 try:
     import requests
 except ImportError:
@@ -270,15 +276,15 @@ class FMPClient:
         stale data on illiquid or delisted names produce absurd "yields"),
         whereas market cap surfaces the liquid quality payers the screen targets.
         """
+        screener_params = {
+            "marketCapMoreThan": market_cap_min,
+            "exchange": "NASDAQ,NYSE",
+            "limit": 10000,
+        }
         universe = (
-            self._get(
-                "stock-screener",
-                {
-                    "marketCapMoreThan": market_cap_min,
-                    "exchange": "NASDAQ,NYSE",
-                    "limit": 10000,
-                },
-            )
+            self._get("stock-screener", screener_params)
+            # LOCAL PATCH: FMP plan lacks company-screener (402)
+            or yahoo_company_screener(screener_params)
             or []
         )
 

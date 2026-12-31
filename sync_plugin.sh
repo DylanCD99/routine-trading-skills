@@ -62,3 +62,8 @@ chk "eta yf profile"              "earnings-trade-analyzer/scripts/fmp_client.py
 chk "eta exchange map"            "earnings-trade-analyzer/scripts/fmp_client.py"         "_YF_EXCHANGE_MAP"
 chk "eta funnel diagnostic"       "earnings-trade-analyzer/scripts/analyze_earnings_trades.py" "Filter funnel"
 chk "pead yfinance fallback"      "pead-screener/scripts/fmp_client.py"                   "yfinance"
+for s in dividend-growth-pullback-screener downtrend-duration-analyzer pair-trade-screener \
+         stockbee-20pct-study stockbee-exhaustion-hammer-screener stockbee-momentum-burst-screener \
+         value-dividend-screener economic-calendar-fetcher parabolic-short-trade-planner vcp-screener; do
+  chk "$s free fallbacks" "$s/scripts/_free_fallbacks.py" "def yahoo_company_screener"
+done

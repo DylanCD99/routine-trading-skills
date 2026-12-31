@@ -40,6 +40,12 @@ from calculators.trend_template_calculator import calculate_trend_template
 from calculators.vcp_pattern_calculator import calculate_vcp_pattern
 from calculators.volume_pattern_calculator import calculate_volume_pattern
 from fmp_client import FMPClient
+
+try:  # LOCAL PATCH: keyless fallbacks for FMP plan-restricted endpoints
+    from _free_fallbacks import wikipedia_sp500_constituents
+except ModuleNotFoundError:  # loaded by file path (e.g. repo-level tests)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from _free_fallbacks import wikipedia_sp500_constituents
 from report_generator import _px, generate_json_report, generate_markdown_report
 from scorer import calculate_composite_score
 
@@ -811,6 +817,8 @@ def main():
     else:
         print("  Fetching S&P 500 constituents...", end=" ", flush=True)
         constituents = client.get_sp500_constituents()
+        if not constituents:  # LOCAL PATCH: FMP plan lacks sp500-constituent (402)
+            constituents = wikipedia_sp500_constituents()
         if not constituents:
             print("FAILED")
             print("ERROR: Unable to fetch S&P 500 constituents", file=sys.stderr)

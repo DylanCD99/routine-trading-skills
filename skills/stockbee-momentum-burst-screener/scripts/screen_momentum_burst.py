@@ -30,6 +30,12 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+try:  # LOCAL PATCH: keyless fallbacks for FMP plan-restricted endpoints
+    from _free_fallbacks import yahoo_company_screener
+except ModuleNotFoundError:  # loaded by file path (e.g. repo-level tests)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from _free_fallbacks import yahoo_company_screener
+
 try:
     import requests
 except ImportError:  # pragma: no cover - environment guard
@@ -169,6 +175,8 @@ class FMPClient:
             f"{self.BASE_URL}/stock-screener",
             params,
         )
+        if not data:  # LOCAL PATCH: FMP plan lacks company-screener (402)
+            data = yahoo_company_screener(params)
         if not isinstance(data, list):
             return []
 

@@ -46,7 +46,8 @@ def test_falls_back_to_v3_stock_screener(mock_get):
     assert any(u.endswith("/api/v3/stock-screener") for u in urls)
 
 
+@patch("analyze_downtrends.yahoo_company_screener", return_value=[])  # LOCAL PATCH
 @patch("analyze_downtrends.requests.get")
-def test_returns_empty_when_all_fail(mock_get):
+def test_returns_empty_when_all_fail(mock_get, _mock_yahoo):
     mock_get.return_value = _resp(403, {})
     assert analyze_downtrends.fetch_stock_list("key") == []

@@ -25,6 +25,58 @@ The FMP free tier returns 402/403 on the endpoints these screeners need, which i
 yfinance fallbacks are for. FMP stays the primary path on purpose — the fallback only engages
 when FMP declines.
 
+## Keyless fallbacks for plan-restricted endpoints (added 2026-12-31)
+
+Some `/stable` endpoints return **402 Restricted Endpoint** below FMP's higher plans. Probed
+live on this repo's key: `company-screener`, `sp500-constituent`, `economic-calendar`,
+`institutional-ownership/*`, `etf/holdings`, `commitment-of-traders-*` and `profile-bulk`.
+Prices, quotes, profiles, fundamentals, dividends, earnings calendar and treasury rates work.
+
+Three of those now fall back to free sources:
+
+| FMP endpoint | Fallback | Used by |
+|---|---|---|
+| `company-screener` | Yahoo `yf.screen` | dividend-growth-pullback, value-dividend, downtrend-duration, pair-trade, stockbee-20pct, stockbee-exhaustion-hammer, stockbee-momentum-burst |
+| `economic-calendar` | Yahoo `yf.Calendars` | economic-calendar-fetcher |
+| `sp500-constituent` | Wikipedia "List of S&P 500 companies" | vcp-screener, parabolic-short-trade-planner |
+
+The logic lives in **one fork-owned file**, `local-patches/_free_fallbacks.py`, vendored
+byte-identical to `skills/<skill>/scripts/_free_fallbacks.py`. Edit the canonical file, then:
+
+```bash
+python3 local-patches/vendor_free_fallbacks.py          # rewrite the copies
+python3 local-patches/vendor_free_fallbacks.py --check  # drift gate (also run by the tests)
+```
+
+New files never conflict on `git merge upstream/main`. What can conflict is the small hook in
+each caller, every one marked `# LOCAL PATCH`: an import block plus a two-to-four-line
+`if not data: data = <fallback>(params)` right after the FMP call. To find them all:
+
+```bash
+grep -rn "LOCAL PATCH" skills/*/scripts --include=*.py
+```
+
+Upstream test files touched: two, each to patch the new fallback out of an "everything fails"
+test (`downtrend-duration-analyzer/.../test_fetch_stock_list.py`,
+`economic-calendar-fetcher/.../test_get_economic_calendar.py`). Wiring tests are fork-only, in
+`tests/test_local_free_fallbacks.py` per skill; adapter tests are in
+`scripts/tests/test_free_fallbacks.py`.
+
+What the fallbacks do **not** reproduce:
+
+- **Yahoo screener:** US-listed NASDAQ/NYSE/AMEX common stock only (no OTC, no ETFs); `beta`
+  and `industry` are null; volume filters use the last session's volume. If any page fails the
+  whole call returns `[]`, because a partial universe would silently bias a screen.
+- **Yahoo economic calendar:** no impact rating (`impact` is null) and estimates are often
+  missing; currency is inferred from the country.
+- **Wikipedia S&P 500:** GICS sectors as Wikipedia lists them; rejected if under 450 rows.
+- **Not covered at all:** COT data, 13F institutional-ownership history (so
+  institutional-flow-tracker still needs a higher FMP plan), and full ETF holdings
+  (theme-detector keeps its built-in stock lists).
+
+`.skill` packages are not rebuilt for these, same as the earlier patches; `sync_plugin.sh`
+is how they reach the installed plugin.
+
 ## Keeping up with upstream
 
 ```bash
@@ -32,7 +84,8 @@ git fetch upstream
 git merge upstream/main
 ```
 
-Conflicts should only ever appear in the six files above.
+Conflicts should only ever appear in the files in the first table, or at a `# LOCAL PATCH`
+hook from the keyless-fallbacks section.
 
 ## Note on the old `~/.claude/skill-patches` snapshot
 

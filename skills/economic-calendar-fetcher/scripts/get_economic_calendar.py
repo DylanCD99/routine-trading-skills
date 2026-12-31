@@ -14,6 +14,12 @@ import urllib.request
 from datetime import datetime, timedelta
 from typing import Optional
 
+try:  # LOCAL PATCH: keyless fallbacks for FMP plan-restricted endpoints
+    from _free_fallbacks import yahoo_economic_calendar
+except ModuleNotFoundError:  # loaded by file path (e.g. repo-level tests)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from _free_fallbacks import yahoo_economic_calendar
+
 
 def get_api_key() -> Optional[str]:
     """
@@ -239,7 +245,18 @@ Examples:
             f"Fetching economic calendar from {args.from_date} to {args.to_date}...",
             file=sys.stderr,
         )
-        events = fetch_economic_calendar(args.from_date, args.to_date, api_key)
+        try:
+            events = fetch_economic_calendar(args.from_date, args.to_date, api_key)
+        except (ValueError, urllib.error.HTTPError) as fmp_error:
+            # LOCAL PATCH: FMP plan lacks economic-calendar (402) -> Yahoo
+            print(f"FMP failed ({fmp_error}); trying Yahoo Finance...", file=sys.stderr)
+            events = yahoo_economic_calendar(args.from_date, args.to_date)
+            if not events:
+                raise
+            print(
+                "Using Yahoo Finance events: no impact ratings, so 'impact' is null",
+                file=sys.stderr,
+            )
 
         print(f"Retrieved {len(events)} events", file=sys.stderr)
 

@@ -325,7 +325,10 @@ class TestMain:
             ],
         )
 
-        with patch("get_economic_calendar.fetch_economic_calendar", side_effect=ValueError("bad")):
+        with (
+            patch("get_economic_calendar.fetch_economic_calendar", side_effect=ValueError("bad")),
+            patch("get_economic_calendar.yahoo_economic_calendar", return_value=[]),  # LOCAL PATCH
+        ):
             with pytest.raises(SystemExit) as exc:
                 main()
 

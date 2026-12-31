@@ -16,6 +16,12 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+try:  # LOCAL PATCH: keyless fallbacks for FMP plan-restricted endpoints
+    from _free_fallbacks import yahoo_company_screener
+except ModuleNotFoundError:  # loaded by file path (e.g. repo-level tests)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from _free_fallbacks import yahoo_company_screener
+
 import numpy as np
 import pandas as pd
 import requests
@@ -103,6 +109,11 @@ def fetch_stock_list(api_key: str, sector: str | None = None) -> list[dict]:
             return response.json()
         except ValueError:
             continue
+    # LOCAL PATCH: FMP plan lacks company-screener (402) -> Yahoo screener
+    stocks = yahoo_company_screener(params)
+    if stocks:
+        print(f"FMP screener unavailable; using Yahoo ({len(stocks)} stocks)", file=sys.stderr)
+        return stocks
     print("Error fetching stock list: all screener endpoints failed", file=sys.stderr)
     return []
 

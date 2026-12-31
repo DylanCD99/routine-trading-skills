@@ -31,6 +31,12 @@ import time
 from datetime import date, datetime, timedelta
 from typing import Optional
 
+try:  # LOCAL PATCH: keyless fallbacks for FMP plan-restricted endpoints
+    from _free_fallbacks import yahoo_company_screener
+except ModuleNotFoundError:  # loaded by file path (e.g. repo-level tests)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from _free_fallbacks import yahoo_company_screener
+
 import requests
 
 
@@ -250,6 +256,8 @@ class FMPClient:
             params["exchange"] = exchange
 
         result = self._get("stock-screener", params)
+        if not result:  # LOCAL PATCH: FMP plan lacks company-screener (402)
+            result = yahoo_company_screener(params)
         return result if result else []
 
     def get_historical_prices(self, symbol: str, days: int = 30) -> Optional[list[dict]]:

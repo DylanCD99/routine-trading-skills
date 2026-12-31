@@ -43,6 +43,12 @@ from parabolic_score_calculator import calculate_component_scores  # noqa: E402
 from parabolic_scorer import calculate_composite_score, grade_at_or_above  # noqa: E402
 from state_caps import evaluate_state_caps  # noqa: E402
 
+try:  # LOCAL PATCH: keyless fallbacks for FMP plan-restricted endpoints
+    from _free_fallbacks import wikipedia_sp500_constituents
+except ModuleNotFoundError:  # loaded by file path (e.g. repo-level tests)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from _free_fallbacks import wikipedia_sp500_constituents
+
 logger = logging.getLogger("parabolic_short.screen")
 
 DEFAULT_TOP = 25
@@ -503,6 +509,8 @@ def run_live(args: argparse.Namespace, run_date: str) -> list[dict]:
 def _resolve_universe(args: argparse.Namespace, client) -> list[str]:
     if args.universe == "sp500":
         rows = client.get_sp500_constituents() or []
+        if not rows:  # LOCAL PATCH: FMP plan lacks sp500-constituent (402)
+            rows = wikipedia_sp500_constituents()
         return [r["symbol"] for r in rows if r.get("symbol")]
     if args.universe == "finviz-csv":
         if not args.universe_csv:
