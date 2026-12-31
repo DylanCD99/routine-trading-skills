@@ -44,17 +44,56 @@ except ModuleNotFoundError:  # loaded by file path (e.g. repo-level contract tes
 _yf_hist_cache: dict = {}
 
 _YF_EXCHANGE_SUFFIXES = {
-    "L", "DE", "AS", "PA", "MI", "MC", "BR", "LS", "VI", "SW", "ST", "OL",
-    "CO", "HE", "IR", "AX", "NZ", "TO", "V", "HK", "T", "KS", "KQ", "SS",
-    "SZ", "TW", "SI", "NS", "BO", "SA", "MX", "F", "BE", "HM", "MU", "SG",
+    "L",
+    "DE",
+    "AS",
+    "PA",
+    "MI",
+    "MC",
+    "BR",
+    "LS",
+    "VI",
+    "SW",
+    "ST",
+    "OL",
+    "CO",
+    "HE",
+    "IR",
+    "AX",
+    "NZ",
+    "TO",
+    "V",
+    "HK",
+    "T",
+    "KS",
+    "KQ",
+    "SS",
+    "SZ",
+    "TW",
+    "SI",
+    "NS",
+    "BO",
+    "SA",
+    "MX",
+    "F",
+    "BE",
+    "HM",
+    "MU",
+    "SG",
 }
 
 # yfinance reports exchanges with its own codes. NMS/NGM/NCM already match
 # FMPClient.US_EXCHANGES, but NYSE arrives as "NYQ" and would be filtered out of
 # every US result — the caller drops anything not in that whitelist.
 _YF_EXCHANGE_MAP = {
-    "NYQ": "NYSE", "NMS": "NMS", "NGM": "NGM", "NCM": "NCM",
-    "PCX": "NYSEArca", "ASE": "AMEX", "BTS": "BATS", "NYS": "NYSE",
+    "NYQ": "NYSE",
+    "NMS": "NMS",
+    "NGM": "NGM",
+    "NCM": "NCM",
+    "PCX": "NYSEArca",
+    "ASE": "AMEX",
+    "BTS": "BATS",
+    "NYS": "NYSE",
 }
 
 
@@ -78,9 +117,7 @@ def _yf_fetch_history(symbol: str, days: int = 250) -> Optional[list[dict]]:
         return None
     try:
         period_days = int(days * 1.6) + 10
-        df = yf.Ticker(_yf_sym(symbol)).history(
-            period=f"{period_days}d", auto_adjust=False
-        )
+        df = yf.Ticker(_yf_sym(symbol)).history(period=f"{period_days}d", auto_adjust=False)
         if df is None or df.empty:
             return None
         df = df.dropna(subset=["Close"])  # yfinance's newest row is often NaN

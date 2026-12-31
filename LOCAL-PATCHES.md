@@ -1,7 +1,7 @@
 # Local patches
 
 This is a fork of [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills).
-Everything here is upstream's except the six files below.
+Everything here is upstream's except the files below.
 
 Keeping the list short is deliberate — the fewer files that differ, the less there is to
 resolve on `git merge upstream/main`.
@@ -12,7 +12,7 @@ resolve on `git merge upstream/main`.
 |---|---|
 | `skills/canslim-screener/scripts/fmp_client.py` | yfinance fallback (quote, history, income statement, profile, institutional) |
 | `skills/ftd-detector/scripts/fmp_client.py` | yfinance fallback (quote, history) |
-| `skills/vcp-screener/scripts/fmp_client.py` | yfinance fallback + batch prefetch |
+| `skills/vcp-screener/scripts/fmp_client.py` | yfinance fallback + batch prefetch. Also carries upstream's S&P 500 public-CSV fallback (`4f51a0c`), which the fallback patch had dropped |
 | `skills/vcp-screener/scripts/report_generator.py` | `_unit`/`_px` — price formatting in the quote currency. yfinance returns `.L` names in **pence**, so a bare `$` prefix reports London prices ~100x wrong |
 | `skills/vcp-screener/scripts/screen_vcp.py` | `build_usd_factors` — USD turnover floors, so the non-US universes aren't screened against a share-count threshold that means nothing across currencies |
 | `skills/macro-regime-detector/scripts/calculators/utils.py` | NaN guard: `close == 0` misses `float('nan')`, which passes through as a valid close |
@@ -20,6 +20,13 @@ resolve on `git merge upstream/main`.
 | `skills/earnings-trade-analyzer/scripts/analyze_earnings_trades.py` | the "Filter funnel" diagnostic — prints which filter cut the candidates, so a zero-candidate run is legible instead of mysterious |
 | `skills/pead-screener/scripts/fmp_client.py` | yfinance fallback |
 | `skills/pead-screener/scripts/screen_pead.py` | fallback wiring |
+| `scripts/generate_fmp_client.py` | `LOCAL_PATCHES` — the five hand-patched `fmp_client.py` files above. Write mode leaves them alone and `--check` reports them instead of failing, so regenerating can't delete the fallbacks |
+| `scripts/tests/test_generate_fmp_client.py` | tests for `LOCAL_PATCHES`; the planted-drift test picks a client the fork doesn't patch |
+| `skills/{canslim-screener,ftd-detector,pead-screener,vcp-screener}/scripts/tests/conftest.py` | autouse `_no_yfinance` fixture. Without it the yfinance fallback answers FMP-failure tests with live Yahoo data, so they pass or fail depending on the network |
+| `skills/vcp-screener/scripts/tests/test_historical_vcp.py` | `benchmark="SPY"` in the E2E args, for the `--benchmark` flag `screen_vcp.py` adds |
+| `skills/vcp-screener/scripts/build_{eu,uk,midsmall}_universe.py`, `skills/vcp-screener/assets/universes/` | EU (Xetra/Amsterdam/Helsinki), UK (LSE main + AIM, with stamp duty) and S&P 400/600 universes for `--universe`, plus their builders |
+| `.pre-commit-config.yaml` | codespell skips `*_universe.txt` (ticker symbols) |
+| `config/ci-test-policy.yaml` | coverage waivers for issue 293 extended from 2026-10-31 to 2027-01-31 |
 
 The FMP free tier returns 402/403 on the endpoints these screeners need, which is what the
 yfinance fallbacks are for. FMP stays the primary path on purpose — the fallback only engages
@@ -32,7 +39,7 @@ git fetch upstream
 git merge upstream/main
 ```
 
-Conflicts should only ever appear in the six files above.
+Conflicts should only ever appear in the files above.
 
 ## Note on the old `~/.claude/skill-patches` snapshot
 

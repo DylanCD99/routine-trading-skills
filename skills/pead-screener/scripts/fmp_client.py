@@ -44,9 +44,42 @@ _yf_hist_cache: dict = {}
 # Trailing tokens that are exchange codes, not share classes. BRK.B must become
 # BRK-B for yfinance; SAP.DE must stay SAP.DE.
 _YF_EXCHANGE_SUFFIXES = {
-    "L", "DE", "AS", "PA", "MI", "MC", "BR", "LS", "VI", "SW", "ST", "OL",
-    "CO", "HE", "IR", "AX", "NZ", "TO", "V", "HK", "T", "KS", "KQ", "SS",
-    "SZ", "TW", "SI", "NS", "BO", "SA", "MX", "F", "BE", "HM", "MU", "SG",
+    "L",
+    "DE",
+    "AS",
+    "PA",
+    "MI",
+    "MC",
+    "BR",
+    "LS",
+    "VI",
+    "SW",
+    "ST",
+    "OL",
+    "CO",
+    "HE",
+    "IR",
+    "AX",
+    "NZ",
+    "TO",
+    "V",
+    "HK",
+    "T",
+    "KS",
+    "KQ",
+    "SS",
+    "SZ",
+    "TW",
+    "SI",
+    "NS",
+    "BO",
+    "SA",
+    "MX",
+    "F",
+    "BE",
+    "HM",
+    "MU",
+    "SG",
 }
 
 
@@ -71,9 +104,7 @@ def _yf_fetch_history(symbol: str, days: int = 90) -> Optional[dict]:
     try:
         # Calendar days, padded for weekends/holidays.
         period_days = int(days * 1.6) + 10
-        df = yf.Ticker(_yf_sym(symbol)).history(
-            period=f"{period_days}d", auto_adjust=False
-        )
+        df = yf.Ticker(_yf_sym(symbol)).history(period=f"{period_days}d", auto_adjust=False)
         if df is None or df.empty:
             return None
         df = df.dropna(subset=["Close"])  # yfinance's latest row is often NaN

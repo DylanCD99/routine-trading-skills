@@ -41,6 +41,19 @@ SPECIAL_BANNER = (
     "# Regenerate: python3 scripts/generate_fmp_client.py"
 )
 
+# Vendored clients this fork patches by hand (yfinance fallbacks), documented in
+# LOCAL-PATCHES.md. Regenerating would delete the patches, so write mode leaves
+# them alone and --check reports them instead of failing on them.
+LOCAL_PATCHES = frozenset(
+    {
+        "skills/canslim-screener/scripts/fmp_client.py",
+        "skills/earnings-trade-analyzer/scripts/fmp_client.py",
+        "skills/ftd-detector/scripts/fmp_client.py",
+        "skills/pead-screener/scripts/fmp_client.py",
+        "skills/vcp-screener/scripts/fmp_client.py",
+    }
+)
+
 # Flags referenced by ``# @@IF <flag>`` markers in the template.
 FLAGS = ("has_quote", "budget", "has_compat", "hist_return_list", "query_auth")
 
@@ -159,7 +172,9 @@ def main() -> int:
     for cfg in skills.values():
         for path, content in _targets(cfg):
             rel = path.relative_to(REPO_ROOT)
-            if args.check:
+            if rel.as_posix() in LOCAL_PATCHES:
+                print(f"LOCAL PATCH: {rel.as_posix()} kept (see LOCAL-PATCHES.md)", file=sys.stderr)
+            elif args.check:
                 current = path.read_text(encoding="utf-8") if path.exists() else None
                 if current != content:
                     print(f"DRIFT: {rel} differs from regenerated output", file=sys.stderr)
