@@ -263,7 +263,9 @@ def _yf_income_statement(symbol: str, period: str) -> Optional[list]:
             ni, sh = ni_row.get(col), sh_row.get(col)
             if _is_num(ni) and _is_num(sh) and float(sh) != 0:
                 eps = float(ni) / float(sh)
-        rev = float(rev_row.get(col)) if (rev_row is not None and _is_num(rev_row.get(col))) else None
+        rev = (
+            float(rev_row.get(col)) if (rev_row is not None and _is_num(rev_row.get(col))) else None
+        )
         records.append({"date": date_str, "eps": eps, "revenue": rev})
     # newest-first to match FMP contract
     records.sort(key=lambda r: r["date"], reverse=True)

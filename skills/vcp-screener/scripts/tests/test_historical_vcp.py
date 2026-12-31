@@ -653,6 +653,7 @@ class TestRunHistoricalE2E:
 
         args = types.SimpleNamespace(
             ticker="TEST",
+            benchmark="SPY",
             history=1260,
             stride_days=20,  # coarse stride keeps test fast
             outcome_days=60,
