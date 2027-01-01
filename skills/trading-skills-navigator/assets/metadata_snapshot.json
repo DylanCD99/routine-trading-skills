@@ -778,6 +778,27 @@
       "timeframe": "event-driven"
     },
     {
+      "category": "swing-opportunity",
+      "difficulty": "beginner",
+      "display_name": "Pre-Market Watchlist Check",
+      "id": "premarket-watchlist-check",
+      "integrations": [
+        {
+          "id": "yfinance",
+          "requirement": "required",
+          "type": "market_data"
+        },
+        {
+          "id": "websearch",
+          "requirement": "optional",
+          "type": "web"
+        }
+      ],
+      "status": "beta",
+      "summary": "Pre-open review of the trader-memory-core watchlist with after-hours and pre-market moves, opening momentum, headlines and planned entry/stop flags, plus index heavyweight movers and general market-moving news.",
+      "timeframe": "daily"
+    },
+    {
       "category": "strategy-research",
       "difficulty": "advanced",
       "display_name": "Residual Edge Analyzer",

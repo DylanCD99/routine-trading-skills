@@ -1313,6 +1313,31 @@ skills:
   workflows:
   - swing-opportunity-daily
   - stockbee-ep-daily
+- id: premarket-watchlist-check
+  display_name: Pre-Market Watchlist Check
+  category: swing-opportunity
+  status: beta
+  summary: Pre-open review of the trader-memory-core watchlist with after-hours and pre-market
+    moves, opening momentum, headlines and planned entry/stop flags, plus index heavyweight movers
+    and general market-moving news.
+  timeframe: daily
+  difficulty: beginner
+  integrations:
+  - id: yfinance
+    type: market_data
+    requirement: required
+    note: Keyless 5-minute extended-hours bars and Yahoo Finance headlines; offline fixture mode for
+      replay
+  - id: websearch
+    type: web
+    requirement: optional
+    note: Claude searches overnight market-moving news to rank alongside the script's headlines
+  inputs:
+  - thesis_record
+  - exposure_decision
+  - circuit_breaker_decision
+  outputs:
+  - premarket_watchlist_check
 - id: residual-edge-analyzer
   display_name: Residual Edge Analyzer
   category: strategy-research

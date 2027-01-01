@@ -191,9 +191,60 @@ def test_check_passes_against_committed(gen):
     assert result.returncode == 0, result.stderr
 
 
+def _generated_rel_paths(gen) -> set[str]:
+    return {
+        path.relative_to(REPO_ROOT).as_posix()
+        for cfg in _skills(gen).values()
+        for path, _ in gen._targets(cfg)
+    }
+
+
+def test_local_patches_are_generated_targets_documented_in_local_patches_md(gen):
+    documented = (REPO_ROOT / "LOCAL-PATCHES.md").read_text(encoding="utf-8")
+    assert gen.LOCAL_PATCHES <= _generated_rel_paths(gen)
+    for rel in gen.LOCAL_PATCHES:
+        assert f"`{rel}`" in documented, rel
+
+
+def test_check_reports_local_patches_without_failing(gen):
+    result = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "scripts" / "generate_fmp_client.py"), "--check"],
+        capture_output=True,
+        text=True,
+    )
+    for rel in gen.LOCAL_PATCHES:
+        assert f"LOCAL PATCH: {rel}" in result.stderr
+    assert "DRIFT:" not in result.stderr
+
+
+def test_write_mode_never_overwrites_local_patches(gen, tmp_path):
+    targets = [REPO_ROOT / rel for rel in sorted(_generated_rel_paths(gen))]
+    backups = {}
+    for i, target in enumerate(targets):
+        backups[target] = tmp_path / f"{i}.bak"
+        shutil.copy(target, backups[target])
+    try:
+        subprocess.run(
+            [sys.executable, str(REPO_ROOT / "scripts" / "generate_fmp_client.py")],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        for rel in gen.LOCAL_PATCHES:
+            target = REPO_ROOT / rel
+            assert target.read_bytes() == backups[target].read_bytes(), rel
+    finally:
+        for target, backup in backups.items():
+            shutil.copy(backup, target)
+
+
 def test_check_detects_drift(gen, tmp_path):
     skills = _skills(gen)
-    cfg = next(iter(skills.values()))
+    cfg = next(
+        c
+        for c in skills.values()
+        if f"skills/{c.skill}/scripts/fmp_client.py" not in gen.LOCAL_PATCHES
+    )
     target = REPO_ROOT / "skills" / cfg.skill / "scripts" / "fmp_client.py"
     backup = tmp_path / "fmp_client.py.bak"
     shutil.copy(target, backup)
