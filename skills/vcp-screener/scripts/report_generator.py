@@ -16,10 +16,25 @@ from typing import Optional
 # LSE lines quote in PENCE, so a pivot of 7720 means GBP 77.20 -- printing that
 # as "$7720.00" is an invitation to size an order two orders of magnitude wrong.
 _CCY_UNIT = {
-    ".L": "p", ".DE": "EUR ", ".AS": "EUR ", ".HE": "EUR ", ".PA": "EUR ",
-    ".BR": "EUR ", ".MI": "EUR ", ".MC": "EUR ", ".VI": "EUR ", ".LS": "EUR ",
-    ".IR": "EUR ", ".SW": "CHF ", ".ST": "SEK ", ".OL": "NOK ", ".CO": "DKK ",
-    ".T": "JPY ", ".HK": "HKD ", ".AX": "AUD ", ".TO": "CAD ",
+    ".L": "p",
+    ".DE": "EUR ",
+    ".AS": "EUR ",
+    ".HE": "EUR ",
+    ".PA": "EUR ",
+    ".BR": "EUR ",
+    ".MI": "EUR ",
+    ".MC": "EUR ",
+    ".VI": "EUR ",
+    ".LS": "EUR ",
+    ".IR": "EUR ",
+    ".SW": "CHF ",
+    ".ST": "SEK ",
+    ".OL": "NOK ",
+    ".CO": "DKK ",
+    ".T": "JPY ",
+    ".HK": "HKD ",
+    ".AX": "AUD ",
+    ".TO": "CAD ",
 }
 
 

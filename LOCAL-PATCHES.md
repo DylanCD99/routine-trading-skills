@@ -12,7 +12,7 @@ resolve on `git merge upstream/main`.
 |---|---|
 | `skills/canslim-screener/scripts/fmp_client.py` | yfinance fallback (quote, history, income statement, profile, institutional) |
 | `skills/ftd-detector/scripts/fmp_client.py` | yfinance fallback (quote, history) |
-| `skills/vcp-screener/scripts/fmp_client.py` | yfinance fallback + batch prefetch. Also carries upstream's S&P 500 public-CSV fallback (`4f51a0c`), which the fallback patch had dropped |
+| `skills/vcp-screener/scripts/fmp_client.py` | yfinance fallback + batch prefetch. Also carries upstream's S&P 500 public-CSV fallback (`4f51a0c`), which the fallback patch had dropped. Non-US listings (`.L`, `.DE`, `.AS`, …) skip FMP and go straight to yfinance: the free plan serves none of them, and trying cost one wasted call per ticker |
 | `skills/vcp-screener/scripts/report_generator.py` | `_unit`/`_px` — price formatting in the quote currency. yfinance returns `.L` names in **pence**, so a bare `$` prefix reports London prices ~100x wrong |
 | `skills/vcp-screener/scripts/screen_vcp.py` | `build_usd_factors` — USD turnover floors, so the non-US universes aren't screened against a share-count threshold that means nothing across currencies |
 | `skills/macro-regime-detector/scripts/calculators/utils.py` | NaN guard: `close == 0` misses `float('nan')`, which passes through as a valid close |

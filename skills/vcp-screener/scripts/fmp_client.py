@@ -199,6 +199,37 @@ _YF_EXCHANGE_SUFFIXES = {
 }
 
 
+# Exchange suffixes of non-US listings (Yahoo style). FMP's free plan serves none
+# of these (402 on /stable, 403 on legacy v3), so trying FMP first only spends
+# the daily allowance; they go straight to yfinance. US share classes (BRK.B)
+# are not in this list.
+_NON_US_SUFFIXES = (
+    ".L",
+    ".DE",
+    ".AS",
+    ".HE",
+    ".PA",
+    ".BR",
+    ".MI",
+    ".MC",
+    ".VI",
+    ".LS",
+    ".IR",
+    ".SW",
+    ".ST",
+    ".OL",
+    ".CO",
+    ".T",
+    ".HK",
+    ".AX",
+    ".TO",
+)
+
+
+def _is_non_us_listing(symbol: str) -> bool:
+    return symbol.upper().endswith(_NON_US_SUFFIXES)
+
+
 def _yf_sym(symbol: str) -> str:
     """Translate an internal symbol into the form yfinance expects."""
     head, sep, tail = symbol.rpartition(".")
@@ -634,9 +665,12 @@ class FMPClient:
         if cache_key in self.cache:
             return self.cache[cache_key]
 
-        data = self._request_with_fallback("quote", symbols)
-        if not data:  # FMP free-tier blocked -> yfinance fallback
+        if all(_is_non_us_listing(s) for s in symbols.split(",")):
             data = _yf_quote(symbols)
+        else:
+            data = self._request_with_fallback("quote", symbols)
+            if not data:  # FMP free-tier blocked -> yfinance fallback
+                data = _yf_quote(symbols)
         if data:
             self.cache[cache_key] = data
         return data
@@ -688,8 +722,10 @@ class FMPClient:
         if cache_key in self.cache:
             return self.cache[cache_key]
 
-        data = self._request_with_fallback("historical", symbol, {"timeseries": days})
-        if not data:  # FMP free-tier blocked -> yfinance fallback
+        data = None
+        if not _is_non_us_listing(symbol):
+            data = self._request_with_fallback("historical", symbol, {"timeseries": days})
+        if not data:  # non-US listing, or FMP free-tier blocked -> yfinance fallback
             rows = _yf_fetch_history(symbol, days)
             if rows:
                 data = {"symbol": symbol, "historical": rows}

@@ -25,8 +25,8 @@ repos:
     rev: v2.4.1
     hooks:
       - id: codespell
-        args: [--skip, ".venv,*.json,*.csv,*.baseline,skill-packages,*.pyc,__pycache__",
-               --ignore-words-list, "trough,ore,cna,acn,blok,hims,pont,claus,theses",
+        args: [--skip, ".venv,*.json,*.csv,*.baseline,skill-packages,*.pyc,__pycache__,*_universe.txt",
+               --ignore-words-list, "trough,ore,cna,acn,blok,hims,pont,claus,theses,shs",
                --ignore-regex, "(Depósito|Deposito) inicial"]
 
   - repo: https://github.com/Yelp/detect-secrets

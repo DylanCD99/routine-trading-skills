@@ -55,12 +55,24 @@ DEFAULT_HISTORY_DAYS = 1260
 # of two prices in the same series, so quote scale cancels out.
 _SUFFIX_CCY = {
     ".L": ("GBP", 100.0),
-    ".DE": ("EUR", 1.0), ".AS": ("EUR", 1.0), ".HE": ("EUR", 1.0),
-    ".PA": ("EUR", 1.0), ".BR": ("EUR", 1.0), ".MI": ("EUR", 1.0),
-    ".MC": ("EUR", 1.0), ".VI": ("EUR", 1.0), ".LS": ("EUR", 1.0),
-    ".IR": ("EUR", 1.0), ".SW": ("CHF", 1.0), ".ST": ("SEK", 1.0),
-    ".OL": ("NOK", 1.0), ".CO": ("DKK", 1.0), ".T": ("JPY", 1.0),
-    ".HK": ("HKD", 1.0), ".AX": ("AUD", 1.0), ".TO": ("CAD", 1.0),
+    ".DE": ("EUR", 1.0),
+    ".AS": ("EUR", 1.0),
+    ".HE": ("EUR", 1.0),
+    ".PA": ("EUR", 1.0),
+    ".BR": ("EUR", 1.0),
+    ".MI": ("EUR", 1.0),
+    ".MC": ("EUR", 1.0),
+    ".VI": ("EUR", 1.0),
+    ".LS": ("EUR", 1.0),
+    ".IR": ("EUR", 1.0),
+    ".SW": ("CHF", 1.0),
+    ".ST": ("SEK", 1.0),
+    ".OL": ("NOK", 1.0),
+    ".CO": ("DKK", 1.0),
+    ".T": ("JPY", 1.0),
+    ".HK": ("HKD", 1.0),
+    ".AX": ("AUD", 1.0),
+    ".TO": ("CAD", 1.0),
 }
 
 
@@ -87,8 +99,11 @@ def build_usd_factors(symbols: list[str]) -> dict[str, float]:
 
         for ccy in needed:
             # JPY/HKD/etc quote as CCY-per-USD; the majors quote as USD-per-CCY.
-            pair = f"{ccy}USD=X" if ccy in ("GBP", "EUR", "CHF", "AUD",
-                                            "SEK", "NOK", "DKK", "CAD") else f"{ccy}=X"
+            pair = (
+                f"{ccy}USD=X"
+                if ccy in ("GBP", "EUR", "CHF", "AUD", "SEK", "NOK", "DKK", "CAD")
+                else f"{ccy}=X"
+            )
             h = yf.Ticker(pair).history(period="5d")["Close"].dropna()
             if len(h):
                 r = float(h.iloc[-1])
@@ -697,10 +712,7 @@ def run_historical(args, client) -> None:
         print("FAILED")
         print(f"ERROR: No historical data returned for {ticker}", file=sys.stderr)
         sys.exit(1)
-    print(
-        f"OK ({len(historical)} ticker bars, "
-        f"{len(sp500_history)} {args.benchmark} bars)"
-    )
+    print(f"OK ({len(historical)} ticker bars, {len(sp500_history)} {args.benchmark} bars)")
     if len(historical) < required_days:
         print(
             f"  WARN: requested ~{required_days} bars but FMP returned "
@@ -875,9 +887,7 @@ def main():
     if sp500_history:
         print(f"OK ({len(sp500_history)} days)")
     else:
-        print(
-            f"WARN - {args.benchmark} data unavailable, RS calculations will be limited"
-        )
+        print(f"WARN - {args.benchmark} data unavailable, RS calculations will be limited")
 
     # Fetch historical data for candidates
     candidate_symbols = [c[0] for c in candidates]
