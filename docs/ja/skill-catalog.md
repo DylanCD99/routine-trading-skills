@@ -107,6 +107,7 @@ Claude Trading Skillsの全スキルをカテゴリ別に紹介します。各�
 | **[Futures Position Sizer]({{ '/ja/skills/futures-position-sizer/' | relative_url }})** | 方向・エントリー・ストップから先物のコントラクト数を計算。検証済みの23銘柄契約仕様テーブル（乗数・ティックサイズ・ティック価値）を使用し、明示フラグまたはcontrarian-setup-gateのREADY_FOR_PLAN引き継ぎに対応。Beta。オフラインで動作 | <span class="badge badge-free">API不要</span> |
 | **[Breakout Trade Planner]({{ '/ja/skills/breakout-trade-planner/' | relative_url }})** | VCPスクリーナー出力からミネルヴィニ式ブレイクアウトトレードプランを生成。worst-case entryベースのGate、stop-limit bracketテンプレート（pre_place / post_confirm）、ポートフォリオヒート管理 | <span class="badge badge-free">API不要</span> |
 | **[Parabolic Short Trade Planner]({{ '/ja/skills/parabolic-short-trade-planner/' | relative_url }})** | Parabolic Short 候補の日次スクリーナー（5因子加重スコア）と寄り前プラン生成器。候補ごとに3種類のトリガー（5min ORL ブレイク / First Red 5-min / VWAP fail）を条件付きプランとして出力。Alpaca ETB-only ショート確認は `requests` 直叩き（SDK 非依存）、SEC Rule 201 SSR トラッカー、blocking / advisory 分離型 manual confirmation | <span class="badge badge-api">FMP必須</span> <span class="badge badge-optional">Alpaca任意</span> |
+| **[Pre-Market Watchlist Check]({{ '/ja/skills/premarket-watchlist-check/' | relative_url }})** | 米国市場の寄り付き直前に実行。trader-memory-coreのウォッチリスト銘柄について、時間外・プレマーケットの値動き、直近30分のプレマーケットの方向、寄り付き後のモメンタム（オープニングレンジ、ギャップの維持/埋め、相対出来高）、ヘッドライン、計画エントリー/ストップとの比較フラグを出力。時間外に大きく動いた指数主力銘柄と、ウォッチリスト外の相場を動かすニュースも収集。レポートのみ、Yahoo Financeデータ、キー不要。Beta | <span class="badge badge-free">API不要</span> |
 | **[Exposure Coach]({{ '/ja/skills/exposure-coach/' | relative_url }})** | ブレッド、レジーム、トップリスク、フローの各スキル出力を統合し、エクスポージャー上限（0-100%）、グロース/バリュー傾斜、NEW_ENTRY_ALLOWED / REDUCE_ONLY / CASH_PRIORITY推奨を含むマーケットポスチャーサマリーを生成 | <span class="badge badge-optional">FMP任意</span> |
 | **[US Stock Analysis]({{ '/ja/skills/us-stock-analysis/' | relative_url }})** | ファンダメンタル、テクニカル、同業比較を網羅した包括的米国株リサーチアシスタント | <span class="badge badge-free">API不要</span> |
 | **Earnings Calendar** | FMP APIで今後の決算発表を取得。時価総額$2B以上の中大型株に焦点 | <span class="badge badge-api">FMP必須</span> |
@@ -243,6 +244,7 @@ Claude Trading Skillsの全スキルをカテゴリ別に紹介します。各�
 | Contrarian Setup Gate | - | - | - |
 | Futures Position Sizer | - | - | - |
 | MT5 Robot Tester | - | - | - |
+| Pre-Market Watchlist Check | - | - | - |
 | その他すべてのスキル | - | - | - |
 
 「-」は不要を意味します。「任意」はあれば機能強化、なくても基本機能は動作します。
