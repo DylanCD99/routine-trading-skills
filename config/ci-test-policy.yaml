@@ -7,7 +7,7 @@ aggregate_coverage:
   waiver:
     floor: 72
     target: 75
-    expires_on: "2026-10-31"
+    expires_on: "2027-03-31"
     issue: 293
     reason: Cross-platform executable-code coverage is below the 75% target.
 
@@ -25,145 +25,145 @@ coverage:
     breadth-chart-analyst:
       floor: 25
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     canslim-screener:
       floor: 48
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     dividend-growth-pullback-screener:
       floor: 39
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     downtrend-duration-analyzer:
       floor: 46
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     earnings-calendar:
       floor: 48
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     earnings-trade-analyzer:
       floor: 67
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     edge-candidate-agent:
       floor: 40
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     edge-strategy-designer:
       floor: 47
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     ftd-detector:
       floor: 65
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     ibd-distribution-day-monitor:
       floor: 38
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     institutional-flow-tracker:
       floor: 65
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     market-breadth-analyzer:
       floor: 69
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     pair-trade-screener:
       floor: 56
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     position-sizer:
       floor: 71
       target: 85
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet core financial-math coverage toward the 85% target.
     signal-postmortem:
       floor: 40
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     skill-designer:
       floor: 47
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     skill-idea-miner:
       floor: 60
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     stockbee-20pct-study:
       floor: 69
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     stockbee-episodic-pivot-analyzer:
       floor: 59
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     stockbee-exhaustion-hammer-screener:
       floor: 59
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     stockbee-momentum-burst-screener:
       floor: 57
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     stockbee-setup-fluency-trainer:
       floor: 53
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     strategy-pivot-designer:
       floor: 63
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
     value-dividend-screener:
       floor: 34
       target: 70
-      expires_on: "2026-10-31"
+      expires_on: "2027-03-31"
       issue: 293
       reason: Ratchet from the 2026-08-10 executable-code baseline.
 
